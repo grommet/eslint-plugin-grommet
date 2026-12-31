@@ -6,7 +6,7 @@ Read more about [W3C Form Control Accessibility](https://www.w3.org/WAI/tutorial
 
 ## Rule Details
 
-This rule aims to ensure that FormField has an `htmlFor` prop that matches the `id` prop of its child input.
+This rule aims to ensure that FormField has an `htmlFor` prop that matches the `id` prop of its child input. The input may be nested inside layout components or fragments. Inputs in a separate nested FormField are checked against that field.
 
 Examples of **incorrect** code for this rule:
 

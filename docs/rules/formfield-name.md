@@ -6,7 +6,7 @@ Note from [W3Schools](https://www.w3schools.com/tags/att_input_name.asp): Only f
 
 ## Rule Details
 
-This rule aims to ensure that a matching `name` is applied to both a FormField and its child input.
+This rule aims to ensure that a matching `name` is applied to both a FormField and its child input. The input may be nested inside layout components or fragments. Inputs in a separate nested FormField are checked against that field.
 
 Examples of **incorrect** code for this rule:
 
