@@ -20,10 +20,20 @@ var ruleTester = new RuleTester({
 });
 ruleTester.run('formfield-name', rule, {
   valid: [
+    '<FormField name="limit"><Box><Text>0%</Text><Box><RangeInput name="limit" /></Box></Box></FormField>',
+    '<FormField name="limit"><><TextInput name="limit" /></></FormField>',
     '<FormField label="Test Text Input" name="testinput"><TextInput name="testinput" /></FormField>',
   ],
 
   invalid: [
+    {
+      code: '<FormField name="limit"><Box><RangeInput name="other" /></Box></FormField>',
+      errors: [{ messageId: 'formfield-name' }],
+    },
+    {
+      code: '<FormField name="limit"><FormField name="limit"><TextInput name="limit" /></FormField></FormField>',
+      errors: [{ messageId: 'formfield-name' }],
+    },
     {
       code: '<FormField label="Label"><TextInput /></FormField>',
       errors: [
